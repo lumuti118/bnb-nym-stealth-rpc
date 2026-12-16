@@ -71,9 +71,9 @@ scripts/vps-e2e.sh.
 
 ## Links
 - Codebase: https://github.com/lumuti118/bnb-nym-stealth-rpc
-- Website/dashboard: https://bnb-nym-stealth-rpc.vercel.app
+- Website/dashboard: https://lumuti118.github.io/bnb-nym-stealth-rpc
 - X post: TODO (parent posts, then paste URL here)
-- Video pitch: https://bnb-nym-stealth-rpc.vercel.app/pitch.mp4
+- Video pitch: https://lumuti118.github.io/bnb-nym-stealth-rpc/public/pitch.mp4
 
 ## Roadmap
 Jittered polling loop; multi-provider/multi-exit rotation; read-only

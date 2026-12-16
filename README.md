@@ -10,8 +10,8 @@ yours. End-to-end mixnet routing is evidenced (2026-12-16, verdict
 ## Links
 
 - Repo: https://github.com/lumuti118/bnb-nym-stealth-rpc
-- Website / live evidence dashboard: https://bnb-nym-stealth-rpc.vercel.app
-- Video pitch (88 s): https://bnb-nym-stealth-rpc.vercel.app/pitch.mp4
+- Website / live evidence dashboard: https://lumuti118.github.io/bnb-nym-stealth-rpc
+- Video pitch (88 s): https://lumuti118.github.io/bnb-nym-stealth-rpc/public/pitch.mp4
 - Redacted evidence: `evidence/nym.redacted.json`,
   `evidence/nym-e2e-2026-12-16.txt` (direct IP masked; raw evidence
   JSON is gitignored and never published)

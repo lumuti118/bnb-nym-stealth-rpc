@@ -10,6 +10,6 @@ Built-in leak-check evidence, honest verdicts, read-only by design.
 BNB Chain Privacy Hackathon, Nym track. 🛡️
 
 https://github.com/lumuti118/bnb-nym-stealth-rpc
-https://bnb-nym-stealth-rpc.vercel.app
+https://lumuti118.github.io/bnb-nym-stealth-rpc
 
 #BNBChain #Nym #Privacy
