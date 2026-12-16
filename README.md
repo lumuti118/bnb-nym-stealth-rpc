@@ -97,9 +97,9 @@ Alternative embedding: Rust SDK `Socks5MixnetClient` in-process
   exit IP `38.247.64.27` (the exit gateway), `ipsDiffer=true`,
   `eth_chainId` 97, block `148728771`, balance query OK, per-query
   latency ≈2.2–2.6 s, verdict **`MIXNET_ROUTING_EVIDENCED`**
-  (`evidence/nym.json`, dashboard `public/index.html`).
+  (`evidence/nym.redacted.json`, dashboard `public/index.html`).
 - ✅ Live direct baseline vs BNB testnet RPC (block `148728528`,
-  chainId 97, `evidence/direct.json`).
+  chainId 97, `evidence/direct.redacted.json`).
 - ✅ SOCKS5h wire behaviour in unit tests: greeting, CONNECT with
   ATYP=domain for a locally-unresolvable hostname (remote DNS), chunked
   responses, read-only guard, verdict logic never overclaims.
