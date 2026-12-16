@@ -1,0 +1,26 @@
+Nym client attempt log — 2026-12-16 (build VM, x86_64 Linux)
+=============================================================
+Binary : nym-socks5-client 1.1.86, official release nym-binaries-v2026.19-fuqing
+Source : https://github.com/nymtech/nym/releases/download/nym-binaries-v2026.19-fuqing/nym-socks5-client
+sha256 : 24193bfa84fd90e3a5ff3c77fb4182b54945bcdd2b16ff4f5e2b4a9c162d534f
+         == hashes.json from the same release  [VERIFIED]
+
+init --id stealth-rpc --use-reply-surbs true --port 1080 \
+     --provider Entztfv6Uaz2hpYHQJ6JKoaCTpDL5dja18SuQWVJAmmx.Cvhn9rBJw5Ay9wgHcbgCnVg89MPSV5s2muPV2YF1BXYu@Fo4f4SQLdoyoGkFae5TpVhRVoXCF8UiypLVGtGjujVPf
+  -> nym-api reachable: "nym api reports 655 gateways", "639 valid gateways"
+  -> gateway websocket FAILED: ws://<gateway>:9000 resolution/connection
+     error ("no connections available", fallback IP: "invalid HTTP version")
+Retries with --force-tls-gateway --latency-based-selection (3x):
+  -> all failed at gateway latency measurement (DNS resolution)
+
+Root cause (environment, not Nym): this build VM has proxy-only egress.
+Ordinary HTTPS works through the egress proxy, but nym-socks5-client needs
+a direct websocket to its entry gateway, which the VM network does not
+allow. On a normal machine/VPS with direct outbound access the same
+init/run commands are expected to connect; scripts/run-nym-client.sh is
+exactly that path, and scripts/reproduce.sh will then produce
+evidence/nym.json with verdict MIXNET_ROUTING_EVIDENCED (or LEAK_SUSPECTED
+if the exit IP does not differ — the agent refuses to overclaim).
+
+STATUS: mixnet routing NOT yet proven from this VM. Direct baseline and
+the full SOCKS5h agent path are proven (unit tests + live RPC, see README).

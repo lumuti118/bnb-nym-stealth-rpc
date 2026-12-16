@@ -1,0 +1,50 @@
+{
+  "tool": "stealth-rpc-agent/0.1.0",
+  "generatedAt": "2026-12-16T02:11:09.917Z",
+  "mode": "nym",
+  "rpc": {
+    "url": "https://bsc-testnet-rpc.publicnode.com",
+    "host": "bsc-testnet-rpc.publicnode.com"
+  },
+  "watchAddress": "0xE127BA7A41B49E9B64bF17aD870b3d7274347c1b",
+  "proxy": {
+    "scheme": "socks5h",
+    "host": "127.0.0.1",
+    "port": 1080,
+    "remoteDns": true,
+    "attestedNymClient": true
+  },
+  "warnings": [
+    "HTTP(S)_PROXY/ALL_PROXY is set in the environment: the \"direct\" baseline and the leak-check direct leg may traverse that egress proxy (Node fetch honours it when NODE_USE_ENV_PROXY is on), so the measured direct IP is that proxy's egress, not necessarily this machine's own address. The nym leg is unaffected (raw SOCKS5 socket)."
+  ],
+  "queries": {
+    "eth_chainId": {
+      "hex": "0x61",
+      "decimal": "97",
+      "latencyMs": 2318
+    },
+    "eth_blockNumber": {
+      "hex": "0x8dd6bc3",
+      "decimal": "148728771",
+      "latencyMs": 2647
+    },
+    "eth_getBalance": {
+      "address": "0xE127BA7A41B49E9B64bF17aD870b3d7274347c1b",
+      "weiHex": "0x0",
+      "bnb": "0",
+      "latencyMs": 2281
+    }
+  },
+  "leakCheck": {
+    "echoService": "https://api.ipify.org/\u2026",
+    "directIp": "104.29.*.*",
+    "exitIp": "38.247.64.27",
+    "directError": null,
+    "exitError": null,
+    "ipsDiffer": true
+  },
+  "verdict": "MIXNET_ROUTING_EVIDENCED",
+  "mixnetProven": true,
+  "explanation": "RPC answers arrived through the operator-attested local nym-socks5-client and the observed exit IP differs from the direct IP: the RPC provider saw the exit gateway, not this machine. (Attestation is the operator's assertion about the local process, not a cryptographic proof.)",
+  "_redaction": "Direct IP masked for publication (egress address). Exit IP is the public Nym exit gateway. Raw evidence stays local (gitignored)."
+}

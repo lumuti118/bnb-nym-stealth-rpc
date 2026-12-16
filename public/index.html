@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stealth RPC Agent — Nym routing evidence</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem auto;max-width:760px;padding:0 1rem;background:#0b0e14;color:#e6e6e6}h1{font-size:1.4rem}.badge{display:inline-block;padding:.25rem .6rem;border-radius:999px;font-weight:700;background:#14532d;color:#fff}table{width:100%;border-collapse:collapse;margin:1rem 0}td{border-bottom:1px solid #2a2f3a;padding:.5rem .4rem;vertical-align:top}td:first-child{color:#9aa4b2;width:38%}.flow{background:#11151f;border:1px solid #2a2f3a;border-radius:12px;padding:1rem;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.85rem}a{color:#7dd3fc}</style></head>
+<body>
+<h1>Stealth RPC Agent — BNB Chain × Nym</h1>
+<p>BNB Chain Privacy Hackathon · Nym track — “Network Privacy for Wallets, Apps and Agents”.
+Read-only BNB Chain RPC queries routed through the Nym mixnet, so the RPC provider sees the
+exit gateway's IP instead of yours. Fail-closed leak-check before every query; no keys, no
+signing, no transactions.</p>
+<p><a href="https://github.com/lumuti118/bnb-nym-stealth-rpc">GitHub repo</a> ·
+<a href="pitch.mp4">Video pitch (mp4)</a></p>
+<video controls preload="metadata" style="width:100%;border-radius:12px;background:#000" src="pitch.mp4"></video>
+<h2>Live routing evidence (2026-12-16)</h2>
+<p><span class="badge">MIXNET_ROUTING_EVIDENCED</span></p>
+<p>RPC answers arrived through the operator-attested local nym-socks5-client and the observed exit IP differs from the direct IP: the RPC provider saw the exit gateway, not this machine. (Attestation is the operator&#39;s assertion about the local process, not a cryptographic proof.)</p>
+<div class="flow">wallet/agent ──SOCKS5h──▶ nym-socks5-client (local, operator-attested)
+   ──Sphinx packets──▶ entry gateway ─▶ 3 mix layers ─▶ exit gateway
+   ──Network Requester──▶ BNB Chain RPC (TLS end-to-end inside tunnel)
+RPC provider sees: exit gateway IP + the queried address. It does not
+see this machine&#39;s IP.</div>
+<table><tr><td>Mode</td><td>nym</td></tr>
+<tr><td>Verdict</td><td>MIXNET_ROUTING_EVIDENCED</td></tr>
+<tr><td>Mixnet routing proven</td><td>YES</td></tr>
+<tr><td>RPC endpoint</td><td>https://bsc-testnet-rpc.publicnode.com</td></tr>
+<tr><td>Chain ID</td><td>97 (0x61)</td></tr>
+<tr><td>Latest block</td><td>148728771 (0x8dd6bc3) · 2647 ms</td></tr>
+<tr><td>Watch address (public)</td><td>0xE127BA7A41B49E9B64bF17aD870b3d7274347c1b</td></tr>
+<tr><td>Balance</td><td>0 tBNB · 2281 ms</td></tr>
+<tr><td>SOCKS5 proxy</td><td>socks5h://127.0.0.1:1080 (remote DNS: true, operator-attested nym-socks5-client: true)</td></tr>
+<tr><td>Direct IP (masked)</td><td>104.29.*.*</td></tr>
+<tr><td>Exit IP (masked)</td><td>38.247.*.*</td></tr>
+<tr><td>IPs differ</td><td>true</td></tr>
+<tr><td>Generated</td><td>2026-12-16T02:11:09.917Z</td></tr></table>
+<p>⚠ HTTP(S)_PROXY/ALL_PROXY is set in the environment: the &quot;direct&quot; baseline and the leak-check direct leg may traverse that egress proxy (Node fetch honours it when NODE_USE_ENV_PROXY is on), so the measured direct IP is that proxy&#39;s egress, not necessarily this machine&#39;s own address. The nym leg is unaffected (raw SOCKS5 socket).</p>
+<p>IPs are masked on this page; full values stay in the local evidence JSON (do not publish it — it links direct IP, watch address and timestamp).
+Read-only agent: <code>eth_blockNumber</code>, <code>eth_getBalance</code>, <code>eth_chainId</code>. No keys, no signing, no transactions.
+Reproduce: <code>scripts/reproduce.sh</code>.</p>
+<h2>Honest caveats</h2>
+<p>Attestation that the local proxy is the official nym-socks5-client is an operator
+assertion, not a cryptographic proof. The build machine has proxy-only egress, so the
+entry-gateway connection traversed its egress proxy (as an ISP would see); the mixnet leg
+itself is real. One-command replication on clean egress: <code>bash scripts/vps-e2e.sh</code>
+in the repo. 30/30 tests pass, including two adversarial audit rounds.</p>
+</body></html>

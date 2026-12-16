@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.nym/
+.vercel/
+*.log
+# Raw evidence contains full direct IP + watch address + timestamp.
+# Publish only the redacted copies and the masked dashboard.
+evidence/*.json
+!evidence/*.redacted.json
+!evidence/.gitkeep
+.pitch-build/

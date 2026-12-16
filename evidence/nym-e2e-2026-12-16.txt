@@ -1,0 +1,60 @@
+Nym e2e mixnet evidence — 2026-12-16 (round 2, build VM)
+=========================================================
+VERDICT: MIXNET_ROUTING_EVIDENCED (evidence/nym.json, dashboard public/index.html)
+
+Binary : nym-socks5-client 1.1.86, release nym-binaries-v2026.19-fuqing
+sha256 : 24193bfa84fd90e3a5ff3c77fb4182b54945bcdd2b16ff4f5e2b4a9c162d534f
+         == hashes.json from the same release [VERIFIED again round 2]
+
+Attempts, in order (exact errors):
+A. Default init (no tunnel):
+   nym-api OK ("654 gateways", "639 valid"), gateway websocket FAILED:
+   "Main endpoint failed ws://nym-exit.ua26.bhsysmx.st:9000/ : resolution
+   failed: hickory-dns resolver error: no connections available, trying
+   fallback : ws://185.254.197.237:9000/" then
+   "connection failed: ws://185.254.197.237:9000/: WebSocket protocol
+   error: httparse error: invalid HTTP version"
+   (direct TCP is intercepted by the VM's proxy-only egress).
+B. Tunnel the gateway websocket through the authorised egress proxy
+   (HTTP CONNECT to gateway:9000 -> "200 Connection Established";
+   LD_PRELOAD redirect + loopback forwarder, scripts/proxy-tunnel/).
+   B1. First shim missed Tokio non-blocking connect (EINPROGRESS):
+       "WebSocket protocol error: Handshake not finished".
+   B2. Forwarder buffered-reader swallowed 159B of ws upgrade: same error.
+   B3. Both fixed -> init SUCCESS, registered at entry gateway
+       GxuNsJono6VbHhjhdLkGhPe23gJ2xzWBX95Spv8aqQyF
+       (ws://nym-exit.ua26.bhsysmx.st:9000).
+C. run failed on config written by init itself:
+   "TOML parse error ... [storage_paths] missing field
+   credential_requests_database" (1.1.86 init bug). Patched config;
+   scripts/run-nym-client.sh now patches automatically.
+D. Client up, bandwidth claimed, SOCKS5 listening — but queries timed
+   out (120s): the docs-example provider
+   Entztfv6...@Fo4f4... is absent from the nym-api described set
+   (dead/blackhole). Also note: `run --provider` override is IGNORED;
+   provider comes from config/init only.
+E. Fresh provider from https://validator.nymtech.net/api/v1/nym-nodes/described
+   (exit node 2783, nym-exit.node10.vinlexnodes.xyz, performance 0.99):
+   BFvHfDWyPbL258d4hQzmt7P1RvGystAS8RffkeZkKv7i.DReky3kRY9YTGH6dUFzRdbVhrMbKURWrCuaYW1s411Bv@DFf5Uz8gVVeTtpUiDQDfdGdUTeQXCkU2FtosnsAzwdEF
+   Re-init + run -> curl --socks5-hostname https://api.ipify.org
+   returned exit IP 38.247.64.27 in 2.30s (== exit gateway's IP).
+
+Agent runs (read-only, BNB testnet chain 97, watch address public):
+- direct: block 148728528, chainId 97, verdict DIRECT_BASELINE.
+- nym (leak-check preflight, NYM_CLIENT_ATTESTED=1):
+  directIp 104.29.*.* (egress-proxy pool; rotates between runs)
+  exitIp   38.247.64.27   ipsDiffer=true
+  eth_chainId 97 (2384ms), eth_blockNumber 148728771 (2647ms),
+  eth_getBalance 0 tBNB (2158ms first run)
+  verdict MIXNET_ROUTING_EVIDENCED. Re-run after round-2 fixes: same
+  verdict, block 148728771, env-proxy warning recorded in evidence.
+
+Caveats (honest):
+- Entry-gateway connection traversed the VM egress proxy (CONNECT);
+  the proxy sees a connection to a Nym gateway, as an ISP would.
+  Mixnet leg entry->3 mix->exit NR->RPC is real; RPC provider saw
+  exit IP 38.247.64.27, not the direct egress IP.
+- "Direct IP" here is the egress proxy's IP, not a home IP.
+- Attestation remains an operator assertion about the local process.
+- Independent replication on clean egress: scripts/vps-e2e.sh + VPS.md
+  (any small VPS, ~5-10 min run); not run yet, no longer a blocker.

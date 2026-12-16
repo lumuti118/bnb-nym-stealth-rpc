@@ -1,0 +1,42 @@
+{
+  "tool": "stealth-rpc-agent/0.1.0",
+  "generatedAt": "2026-12-16T02:09:36.711Z",
+  "mode": "direct",
+  "rpc": {
+    "url": "https://bsc-testnet-rpc.publicnode.com",
+    "host": "bsc-testnet-rpc.publicnode.com"
+  },
+  "watchAddress": "0xE127BA7A41B49E9B64bF17aD870b3d7274347c1b",
+  "proxy": null,
+  "warnings": [],
+  "queries": {
+    "eth_chainId": {
+      "hex": "0x61",
+      "decimal": "97",
+      "latencyMs": 704
+    },
+    "eth_blockNumber": {
+      "hex": "0x8dd6ad0",
+      "decimal": "148728528",
+      "latencyMs": 536
+    },
+    "eth_getBalance": {
+      "address": "0xE127BA7A41B49E9B64bF17aD870b3d7274347c1b",
+      "weiHex": "0x0",
+      "bnb": "0",
+      "latencyMs": 176
+    }
+  },
+  "leakCheck": {
+    "echoService": "https://api.ipify.org/\u2026",
+    "directIp": "104.29.*.*",
+    "exitIp": null,
+    "directError": null,
+    "exitError": null,
+    "ipsDiffer": false
+  },
+  "verdict": "DIRECT_BASELINE",
+  "mixnetProven": false,
+  "explanation": "Direct mode: baseline only, no privacy routing. The RPC provider sees this machine's egress IP.",
+  "_redaction": "Direct IP masked for publication (egress address). Exit IP is the public Nym exit gateway. Raw evidence stays local (gitignored)."
+}
